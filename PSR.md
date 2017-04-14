@@ -11,3 +11,4 @@ PSR-0은 4 나오면서 사용안한다고함. 알아보지 않음
 
 ## 참고 링크
 https://www.lesstif.com/pages/viewpage.action?pageId=24445325
+http://www.php-fig.org/psr/psr-1/
