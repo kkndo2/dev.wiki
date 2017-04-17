@@ -1,6 +1,4 @@
-# PSR
-
-## PSR-4
+# PSR-4
 PSR-0은 4 나오면서 사용안한다고함. 알아보지 않음
 
 \{아이디 or 회사명}\서브네임스페이스\클래스
@@ -10,6 +8,6 @@ PSR-0은 4 나오면서 사용안한다고함. 알아보지 않음
 네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
 
 
-## 참고 링크
+# 참고 링크
 https://www.lesstif.com/pages/viewpage.action?pageId=24445325
 http://www.php-fig.org/psr/psr-1/
