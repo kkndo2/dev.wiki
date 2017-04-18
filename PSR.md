@@ -1,6 +1,9 @@
 # PSR-4
 PSR-0은 4 나오면서 사용안한다고함. 알아보지 않음
 
+지정된 규칙에따라 네임스페이스/클래스명을 정의하면 컴포저를 통해서 사용할 수 있음.
+( psr-4 규약에 컴포저가 포함이 되어있는건지 아직 잘 모르겠음 ) 
+
 \{아이디 or 회사명}\서브네임스페이스\클래스
 \kkndo2\ns\ClassName
 
@@ -9,5 +12,5 @@ PSR-0은 4 나오면서 사용안한다고함. 알아보지 않음
 
 
 # 참고 링크
-https://www.lesstif.com/pages/viewpage.action?pageId=24445325
-http://www.php-fig.org/psr/psr-1/
+* https://www.lesstif.com/pages/viewpage.action?pageId=24445325
+* http://www.php-fig.org/psr/psr-1/
