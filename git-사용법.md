@@ -12,3 +12,9 @@ git clone https://github.com/kkndo2/monolog.git
 ```
 실행하면, 해당 원격저장소의 이름으로 로컬저장소(디렉토리)가 생성된다.
 주로 사용하게 될 방법. `git init` 을 할필요없이, github 사이트에서 저장소를 생성한 후 로컬에서 `git clone` 하면 된다.
+
+# .gitignore 파일 생성
+```
+.idea/
+vendor/
+```
