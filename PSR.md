@@ -1,5 +1,9 @@
 # PSR-0
 * 클래스의 모듈화가 가능하도록 정의한 규칙
+* \{아이디 or 회사명}\서브네임스페이스\클래스
+* \kkndo2\ns\ClassName
+* 클래스명 대문자 시작
+* 네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
 * 이제는 psr-4 방식으로 사용해야함. 
 
 # PSR-4
@@ -7,14 +11,9 @@
 지정된 규칙에따라 네임스페이스/클래스명을 정의하면 컴포저를 통해서 사용할 수 있음.
 ( psr-4 규약에 컴포저가 포함이 되어있는건지 아직 잘 모르겠음 ) 
 
-\{아이디 or 회사명}\서브네임스페이스\클래스
-\kkndo2\ns\ClassName
-
-클래스명 대문자 시작
-네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
-
 
 # 참고 링크
 * https://www.lesstif.com/pages/viewpage.action?pageId=24445325
 * http://www.php-fig.org/psr/psr-1/
 * http://www.haruair.com/blog/2323
+* https://www.joinc.co.kr/w/man/12/php/PSR
