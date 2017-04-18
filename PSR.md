@@ -10,6 +10,7 @@
 * \kkndo2\ns\ClassName
 * 클래스명 대문자 시작
   * 네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
+* 오토로더는 어떠한 예외나 에러를 발생시키면 안된다고함.
 
 # PSR-0 vs PSR-4
 https://www.sitepoint.com/battle-autoloaders-psr-0-vs-psr-4/
