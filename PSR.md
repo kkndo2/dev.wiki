@@ -9,7 +9,7 @@
 * \{아이디 or 회사명}\서브네임스페이스\클래스
 * \kkndo2\ns\ClassName
 * 클래스명 대문자 시작
-* 네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
+  * 네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
 
 # PSR-0 vs PSR-4
 https://www.sitepoint.com/battle-autoloaders-psr-0-vs-psr-4/
