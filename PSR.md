@@ -4,16 +4,17 @@
 * 이제는 psr-4 방식으로 사용해야함. 
 
 # PSR-4
-
-지정된 규칙에따라 네임스페이스/클래스명을 정의하면 컴포저를 통해서 사용할 수 있음.
-( psr-4 규약에 컴포저가 포함이 되어있는건지 아직 잘 모르겠음 ) 
-
 * psr-0 을 포함하는 개념 
 
 * \{아이디 or 회사명}\서브네임스페이스\클래스
 * \kkndo2\ns\ClassName
 * 클래스명 대문자 시작
 * 네임스페이스는 PSR 에는 없는 것 같은데, 예제들이 전부 대문자로 시작한다. 관례인것같음. 
+
+# PSR-0 vs PSR-4
+* https://www.sitepoint.com/battle-autoloaders-psr-0-vs-psr-4/
+* psr-0 에서는 명세를따르도록할경우, 패키지내의 디렉토리구조가 복잡해짐. 
+*: /벤더/패키지/src/벤더/패키지/네임스페이스/클래스명 의 구조가됨
 
 # 참고 링크
 * https://www.lesstif.com/pages/viewpage.action?pageId=24445325
