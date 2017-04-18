@@ -15,9 +15,10 @@
 https://www.sitepoint.com/battle-autoloaders-psr-0-vs-psr-4/
 
 * psr-0 에서는 명세를따르도록할경우, 패키지내의 디렉토리구조가 복잡해짐. 
-  * /벤더/패키지/src/벤더/패키지/네임스페이스/클래스명 의 구조가됨
+  * /vender/벤더명/패키지명/src/벤더/패키지/네임스페이스/클래스명 의 구조가됨
   * 이 문제때문에 PSR-4 가 제안되었다고 함. 
-* psr-4 에서는 
+* psr-4 에서는 /vender/벤더명/패키지명/src/네임스페이스/클래스명 의 구조가 되기때문에 더 간결한 디렉토리 구조를 가져갈 수 있음. 
+  * psr-0에서는 중간디렉토리의 간소화를 허용하지 않는다고 함. 
 
 # 참고 링크
 * https://www.lesstif.com/pages/viewpage.action?pageId=24445325
