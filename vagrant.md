@@ -17,6 +17,10 @@
 * vagrant 구축할 디렉토리에, .vagrant 파일 수정
   - 보통은 git을 통해서, 해당 설정파일이 공유된다. 
   - 개발PC에 맞게 수정한다. 
+* vagrant up : 가상os ON
+* vagrant halt : 가상os OFF
+* vagrant destroy : 가상os 제거
+  > PC에 설치된 box 파일은 제거되지 않는다. box 파일 자체를 제거하려면 vagrant box remove 통해서 제거가능. 
 
 ## 참고링크
 * https://www.vagrantup.com/docs/cli/box.html#repackage
