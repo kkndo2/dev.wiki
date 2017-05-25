@@ -8,9 +8,15 @@
 
 ## 개발 PC 에서, vagrant 새로 구축하는 순서
 * vagrant 설치
-* vagrant box 추가 
-  > 개발PC에 box 가 다운된다. `Mac OS X and Linux: ~/.vagrant.d/boxes`, `Windows: C:/Users/USERNAME/.vagrant.d/boxes`
-
+* box 파일 로컬에 다운로드
+  - box 파일이 웹이나 다른 경로를 통해서 온라인으로 다운가능하면 생략.
+* vagrant box add 실행 
+  - 개발PC에 box 가 다운된다. 
+  - Mac OS X and Linux: ~/.vagrant.d/boxes
+  - Windows: C:/Users/USERNAME/.vagrant.d/boxes
+* vagrant 구축할 디렉토리에, .vagrant 파일 수정
+  - 보통은 git을 통해서, 해당 설정파일이 공유된다. 
+  - 개발PC에 맞게 수정한다. 
 
 ## 참고링크
 * https://www.vagrantup.com/docs/cli/box.html#repackage
