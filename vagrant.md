@@ -1,6 +1,6 @@
 #Vagrant
 
-## 박스제작
+## 버쳐박스 이미지를 vagrant box 로 제작
 > virtualbox 를 통해서, 첫번째 박스를 제작
 
 ## 박스 리패키지
