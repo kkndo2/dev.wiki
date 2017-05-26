@@ -8,6 +8,10 @@
   ```
   sudo passwd root
   ```
+* apt-get 업데이트
+  ```
+  sudo apt-get update
+  ```
 
 ### 초기 box이미지 생성
 * openssh-server 설치
