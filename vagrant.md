@@ -1,36 +1,109 @@
 # Vagrant
 
 ## 우분투서버 box이미지 제작
-### VirtualBox - 우분투 서버 설치
-> 예제에서는 16.04 LTS 버전으로 설치함. 
+### 초기 box이미지 생성
+* VirtualBox - 우분투 서버 설치
+  > 예제에서는 16.04 LTS 버전으로 설치함.
 * 설치할때, 계정을 vagrant / vagrant 로 설정
 * root 계정 비밀번호 설정 : vagrant
   ```
   sudo passwd root
   ```
-### 초기 box이미지 생성
-
 * vagrant 가 암호업이 sudo 를 사용할 수 있도록 sudoers에 추가
-  - 설정파일열기(생성) :  sudo visudo -f /etc/sudoers.d/vagrant
-  - 내용추가 후 저장 : vagrant ALL=(ALL) NOPASSWD:ALL
-  - sudo 명령이 패스워드없이 진행되는지 테스트 : sudo pwd
-* openssh-server 설치
   ```
-  sudo apt-get update -y
-  sudo apt-get install openssh-server
+  sudo visudo -f /etc/sudoers.d/vagrant
+  ```
+  아래 내용추가 후 저장
+  ```
+  vagrant ALL=(ALL) NOPASSWD:ALL
+  ```
+  sudo 명령이 패스워드없이 진행되는지 테스트
+  ```
+  sudo pwd
   ```
 * 커널 업데이트
   ```
   sudo apt-get upgrade -y
   sudo shutdown -r now
   ```
-  > 커널 업데이트 후에는 재부팅해야한다고함.  : 
-
+  > 커널 업데이트 후에는 재부팅해야한다고함.
+* vagrant ssh키 설치
+  ```
+  mkdir -p /home/vagrant/.ssh
+  chmod 0700 /home/vagrant/.ssh
+  wget --no-check-certificate \
+      https://raw.github.com/mitchellh/vagrant/master/keys/vagrant.pub \
+      -O /home/vagrant/.ssh/authorized_keys
+  chmod 0600 /home/vagrant/.ssh/authorized_keys
+  chown -R vagrant /home/vagrant/.ssh
+  ```
+* openssh-server 설치
+  ```
+  sudo apt-get install -y openssh-server
+  ```
+* ssh 설정
+  ```
+  sudo nano /etc/ssh/sshd_config
+  ```
+  아래내용 설정파일에 추가
+  ```
+  AuthorizedKeysFile %h/.ssh/authorized_keys
+  ```
+  재시작
+  ```
+  sudo service ssh restart
+  ```
 * 게스트확장CD 설치
+  - 컴파일러 설치
+  ```
+  sudo apt-get install -y gcc
+  sudo apt-get install -y build-essential
+  sudo apt-get install -y linux-headers-server
+  ```
+  위에서, `linux-headers-server` 설치가 실패하면 맨뒤의 `server` 를 현재 커널 배포판 이름으로 변경해주면됨. 아래와같이해서 성공함. 
+  ```
+  uname -r
+  sudo apt-get install -y linux-headers-generic
+  ```
+  이것도 안되면 https://www.cyberciti.biz/faq/howto-install-kernel-headers-package/ 참고
+  - VirtualBox 상단메뉴 > 장치 > 게스트 추가 CD 이미지 삽입 후
+  ```
+  sudo mount /dev/cdrom /mnt 
+  cd /mnt
+  sudo ./VBoxLinuxAdditions.run
+  ```
+* 드라이브 제로아웃 설정
+  > 패키징할때 용량을 줄이기 위함인 것 같음. 
+  ```
+  sudo dd if=/dev/zero of=/EMPTY bs=1M
+  sudo rm -f /EMPTY
+  ```
+* 가상OS 종료
+  ```
+  sudo shutdown -h now
+  ```
+* 패키징 준비완료, 이후부터는 가상OS 말고, box이미지를 생성하는 로컬PC 에서 작업하면 됨. 
+  > VirtualBox 가상OS 이름이 `ubuntu-server-16.04`,  만들려는 박스이름이 `goyolo-v1` 임. 
+  - box이미지가 저장될 폴더로 이동 한 후 아래 명령어 실행 ( 난 gitbash 로 작업함.)
+  ```
+  vagrant package --output goyolo-v1.box --base ubuntu-server-16.04
+  ```
+* 생성된 box이미지를 실제 init / up 시켜봐서, vagrant 동작하는지 테스트하면 됨.   
 ### box이미지  리패키지
-> 기존 박스의 내용에다가 새로운 내용을 추가해서 새로운 박스를 제작
+> 기존 박스의 내용에다가 새로운 내용을 추가해서 새로운 박스를 제작하는 건줄알았는데..
 
-## 개발 PC 에서, vagrant 새로 구축하는 순서
+> 아니다. 그냥 unpakced 된 내용물들로 지정된 버전의 box 이미지를 재 생성하는거다. 해당 버전의 박스이미지를 잃어버린게 아닌경우, 실행할 필요없다.
+ 
+* https://blog.asamaru.net/2015/12/09/vagrant-box-repackage/
+
+### box 버저닝
+> 기존 박스의 내용에다가 새로운 내용을 추가해서 새로운 버전을 만든다. 
+
+적절한 비저닝 방법을 찾지못해서 . .
+그냥, 버쳐박스 이미지를 내보내기해서 각 버전별로 저장하고, 
+최종본을 box이미지로 만들기로함. 
+
+## 개발 PC 에서, vagrant 동작시키는 순서
 * vagrant 설치
 * box 파일 로컬에 다운로드
   - box 파일이 웹이나 다른 경로를 통해서 온라인으로 다운가능하면 생략.
@@ -38,17 +111,44 @@
   - 개발PC에 box 가 다운된다. 
   - Mac OS X and Linux: ~/.vagrant.d/boxes
   - Windows: C:/Users/USERNAME/.vagrant.d/boxes
-* vagrant 구축할 디렉토리에, .vagrant 파일 수정
-  - 보통은 git을 통해서, 해당 설정파일이 공유된다. 
-  - 개발PC에 맞게 수정한다. 
-* vagrant init : 가상os 초기화 
-* vagrant up : 가상os ON
-* vagrant halt : 가상os OFF
-* vagrant destroy : 가상os 제거
+  ```
+  vagrant box add goyolo-v1 /d/work/vagrant/boxes/goyolo/goyolo-v1.box
+  ```
+* vagrant 초기화
+  > 해당 디렉토리에 Vagrantfile 이 생성된다.
+ ```
+ vagrant init goyolo-v1
+ ```
+* Vagrantfile 파일 수정
+  > vagrant 설정
+  ```
+  Vagrant.configure("2") do |config|
+    # 로컬의 8080을 가상os 80 으로
+    config.vm.network "forwarded_port", guest: 80, host: 8080
+    # 로컬의 public_html 폴더를 가상os의 /vagrant 폴더와 공유
+    # 로컬폴더는 Vagrantfile 이 있는 디렉토리 기준
+    config.vm.synced_folder "./public_html", "/vagrant"
+  end
+  ```
+* 가상os ON
+ ```
+ vagrant up
+ ```
+* 가상os SSH 접속
+ ```
+ vagrant ssh
+ ```
+* 가상os OFF
+ ```
+ vagrant halt
+ ```
+* 가상os 제거
   > PC에 설치된 box 파일은 제거되지 않는다. box 파일 자체를 제거하려면 vagrant box remove 통해서 제거가능. 
-
+ ```
+ vagrant destroy
+ ```
 ## 참고링크
 * vagrant 리패키징 : https://www.vagrantup.com/docs/cli/box.html#repackage
 * vagrant 패키징 : https://oddpoet.net/blog/2014/04/11/share-vagrant-box/
 * 버쳐박스 패키징 : https://www.vagrantup.com/docs/virtualbox/boxes.html
-* https://blog.engineyard.com/2014/building-a-vagrant-box
+* 우분투 서버 패키징과정 정리잘된 문서 : https://blog.engineyard.com/2014/building-a-vagrant-box
