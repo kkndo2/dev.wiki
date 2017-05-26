@@ -20,6 +20,8 @@
   sudo apt-get install openssh-server
   sudo apt-get upgrade -y
   ```
+  - 커널 업데이트 후에는 재부팅해야한다고함.  : sudo shutdown -r now
+
 * 게스트확장CD 설치
 ### box이미지  리패키지
 > 기존 박스의 내용에다가 새로운 내용을 추가해서 새로운 박스를 제작
