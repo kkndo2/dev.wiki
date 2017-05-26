@@ -43,3 +43,4 @@
 * vagrant 리패키징 : https://www.vagrantup.com/docs/cli/box.html#repackage
 * vagrant 패키징 : https://oddpoet.net/blog/2014/04/11/share-vagrant-box/
 * 버쳐박스 패키징 : https://www.vagrantup.com/docs/virtualbox/boxes.html
+* https://blog.engineyard.com/2014/building-a-vagrant-box
