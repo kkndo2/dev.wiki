@@ -18,6 +18,10 @@
   ```
   sudo apt-get install openssh-server
   ```
+* vagrant 가 암호업이 sudo 를 사용할 수 있도록 sudoers에 추가
+  - 설정파일열기(생성) :  sudo visudo -f /etc/sudoers.d/vagrant
+  - 내용추가 후 저장 : vagrant ALL=(ALL) NOPASSWD:ALL
+  - sudo 명령이 패스워드없이 진행되는지 테스트 : sudo pwd
 * 게스트확장CD 설치
 ### box이미지  리패키지
 > 기존 박스의 내용에다가 새로운 내용을 추가해서 새로운 박스를 제작
