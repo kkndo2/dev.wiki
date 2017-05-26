@@ -24,3 +24,4 @@
 
 ## 참고링크
 * https://www.vagrantup.com/docs/cli/box.html#repackage
+* vagrant 패키징 : https://oddpoet.net/blog/2014/04/11/share-vagrant-box/
