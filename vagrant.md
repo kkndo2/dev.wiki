@@ -23,5 +23,5 @@
   > PC에 설치된 box 파일은 제거되지 않는다. box 파일 자체를 제거하려면 vagrant box remove 통해서 제거가능. 
 
 ## 참고링크
-* https://www.vagrantup.com/docs/cli/box.html#repackage
+* vagrant 리패키징 : https://www.vagrantup.com/docs/cli/box.html#repackage
 * vagrant 패키징 : https://oddpoet.net/blog/2014/04/11/share-vagrant-box/
