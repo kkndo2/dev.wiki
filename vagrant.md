@@ -17,6 +17,7 @@
 * vagrant 구축할 디렉토리에, .vagrant 파일 수정
   - 보통은 git을 통해서, 해당 설정파일이 공유된다. 
   - 개발PC에 맞게 수정한다. 
+* vagrant init : 가상os 초기화 
 * vagrant up : 가상os ON
 * vagrant halt : 가상os OFF
 * vagrant destroy : 가상os 제거
