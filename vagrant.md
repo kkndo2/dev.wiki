@@ -1,7 +1,7 @@
 # Vagrant
 
 ## 우분투서버 box이미지 제작
-## VirtualBox - 우분투 서버 설치
+### VirtualBox - 우분투 서버 설치
 > 예제에서는 16.04 LTS 버전으로 설치함. 
 
 ### 초기 box이미지 생성
