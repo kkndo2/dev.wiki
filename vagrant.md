@@ -6,8 +6,8 @@
 * 설치할때, 계정을 vagrant / vagrant 로 설정
 * root 계정 비밀번호 설정
   ```
-sudo passwd root
-```
+  sudo passwd root
+  ```
 
 ### 초기 box이미지 생성
 * openssh-server 설치
