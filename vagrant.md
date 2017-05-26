@@ -5,7 +5,7 @@
 > 예제에서는 16.04 LTS 버전으로 설치함. 
 * 설치할때, 계정을 vagrant / vagrant 로 설정
 * root 계정 비밀번호 설정
-```
+  ```
 sudo passwd root
 ```
 
