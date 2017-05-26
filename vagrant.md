@@ -15,6 +15,9 @@
 
 ### 초기 box이미지 생성
 * openssh-server 설치
+  ```
+  sudo apt-get install openssh-server
+  ```
 * 게스트확장CD 설치
 ### box이미지  리패키지
 > 기존 박스의 내용에다가 새로운 내용을 추가해서 새로운 박스를 제작
