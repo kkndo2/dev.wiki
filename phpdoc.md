@@ -221,12 +221,10 @@ class Foo
 {
   /** @var string|null Should contain a description */
   protected $description = null;
+  
+  /** @var string|null $title contains a title for the Foo with a max. length of 24 characters */
+  protected $title = null;
 
-  public function setDescription($description)
-  {
-      // there should be no docblock here
-      $this->description = $description;
-  }
 }
 ```
 
@@ -248,24 +246,20 @@ class Foo
  *
  * 설명
  * 
- *
+ * @example /doc/phpdoc/example/sample.md
  * 
- *
+ * @see \App\Class::method() 참조에대한 설명
+ * 
+ * @param string|array $items 간단설명
+ * @param string|array $items2 메인설명라인
+ *      부가설명    
  * 
  */
 ```
 * 필드
 ```php
-/**
- * 제목
- *
- * 설명
- * 
- *
- * 
- *
- * 
- */
+/** @var string|null $title 필드설명 */
+ protected $title = null;
 ```
 * 메소드 / 함수
 ```php
@@ -274,10 +268,15 @@ class Foo
  *
  * 설명
  * 
- *
+ * @example /doc/phpdoc/example/sample.md
  * 
- *
+ * @see \App\Class::method() 참조에대한 설명
  * 
+ * @param string|array $items 간단설명
+ * @param string|array $items2 메인설명라인
+ *      부가설명    
+ * 
+ * @return string|null 설명
  */
 ```
 
