@@ -26,3 +26,4 @@ https://www.sitepoint.com/battle-autoloaders-psr-0-vs-psr-4/
 * http://www.php-fig.org/psr/psr-4/
 * http://www.haruair.com/blog/2323
 * https://www.joinc.co.kr/w/man/12/php/PSR
+* 번역 : https://github.com/BoomLEE/document/blob/master/php_code_guide_kr.md
