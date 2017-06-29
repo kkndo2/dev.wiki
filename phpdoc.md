@@ -302,6 +302,22 @@ class Foo
   export PATH="$PATH:~/phpdoc"
   ```
 * 확인 `phpdoc --version`
+
+## 문서생성
+> https://phpdoc.org/docs/latest/guides/running-phpdocumentor.html
+
+```
+phpdoc -f 파일
+phpdoc -d 디렉토리
+phpdoc -t 출력디렉토리
+phpdoc --template = "clean, checkstyle"
+```
+
+* phpstorm > external tool 설정해서 생성해도됨.
+  - program : php경로
+  - parameter : phpDocumentor.phar경로 `run -f $FilePath$ --template=responsive-twig`
+  - working dir : 출력물 저장할 디렉토리
+
 ## 참고
 * https://phpdoc.org/docs/latest/glossary.html#term-structural-element
 * psr-5(초안) 에 링크된 phpdoc https://github.com/phpDocumentor/fig-standards/blob/master/proposed/phpdoc.md
