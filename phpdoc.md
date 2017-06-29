@@ -118,6 +118,13 @@ function test($parameter1, $parameter2)
  */
 ```
 
+* 네임스페이스
+```php
+/**
+ * @package PSR\Documentation\API
+ */
+```
+
 * 예시
 > 설명에 인라인으로 예시 기술도 가능하지만 사용안함.
 > 예시에 대한 링크작성 규칙은 나중에 더 알아보고 테스트 해야함. 
@@ -236,7 +243,6 @@ class Foo
  * 제목
  *
  * 설명
- * 
  */
 ```
 * 클래스
@@ -246,14 +252,11 @@ class Foo
  *
  * 설명
  * 
+ * @package PSR\Documentation\API
+ * 
  * @example /doc/phpdoc/example/sample.md
  * 
- * @see \App\Class::method() 참조에대한 설명
- * 
- * @param string|array $items 간단설명
- * @param string|array $items2 메인설명라인
- *      부가설명    
- * 
+ * @see \App\Class::method() 참조에대한 설명 * 
  */
 ```
 * 필드
