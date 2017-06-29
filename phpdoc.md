@@ -284,8 +284,24 @@ class Foo
 ```
 
 
-
-
+## 설치
+> 컴포저 설치는 의존성 충돌이 너무 심해서, 사용안함 phar 파일 다운이 웹에서도 가장 추천하는 방법
+* phar 다운
+  ```
+  mkdir ~/phpdoc
+  cd ~/phpdoc
+  wget http://www.phpdoc.org/phpDocumentor.phar
+  ```
+* phpdoc 작성 `nano ./phpdoc`
+  ```
+  php ~/phpdoc/phpDocumentor.phar $*;
+  ```
+* 권한부여 `chmod 744 ./phpdoc`
+* 글로벌 등록 `nano ~/.profile`
+  ```
+  export PATH="$PATH:~/phpdoc"
+  ```
+* 확인 `phpdoc --version`
 ## 참고
 * https://phpdoc.org/docs/latest/glossary.html#term-structural-element
 * psr-5(초안) 에 링크된 phpdoc https://github.com/phpDocumentor/fig-standards/blob/master/proposed/phpdoc.md
