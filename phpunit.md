@@ -24,7 +24,28 @@
   $this->assertInstanceOf(parent::class, $obj); // true
   $this->assertInstanceOf(another::class, $obj); // false
   ```
-  
+* assertEquals : 형과는 상관없는 비교 `like ==`
+  - 오브젝트도 레퍼런스 비교하지 않음.
+* assertSame : 형까지 strict 하게 비교 `like ===`
+  - 오브젝트도 레퍼런스 비교하여, 동일한 레퍼런스여야만 true
+* assertNull : 널비교
+* exceptin 검사
+  - `expectException(부모exception);` `throw 자식exception;` 의 경우도, 검증통과한다. 
+  ```php
+  $this->expectException(\BadFunctionCallException::class);
+  throw new \BadFunctionCallException('error');
+  ```
+  @어노테이션 이용방법
+  ```php
+       /**
+        *  @expectedException \InvalidArgumentException
+        *
+        */
+       public function testSet()
+       {
+           throw new \BadFunctionCallException();
+       }
+  ```
 ## 메소드
 * setup() : 테스트 prepare 작업내용 기술
   - 테스트 클래스 단위로 실행되지 않고, 테스트메소드 단위로 실행됨. 
