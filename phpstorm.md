@@ -1,0 +1,3 @@
+# xdebug
+* 우분투 xdebug 설치 : http://www.dieuwe.com/blog/xdebug-ubuntu-1604-php7
+* php스톰 xdebug & vagrant 설정 : https://www.sitepoint.com/install-xdebug-phpstorm-vagrant/
