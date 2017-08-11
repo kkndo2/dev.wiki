@@ -46,6 +46,37 @@
            throw new \BadFunctionCallException();
        }
   ```
+
+* 두 배열의 값이 동일한지 비교 ( 키검사X, 무조건 값만가지고 검사)
+  ```php
+        //true
+        $this->assertSame(0, count(array_diff ([
+            1,
+            2,
+            3,
+            'a',
+            'b',
+        ], [
+            'a',
+            3,
+            1,
+            2,
+            'b',
+        ])));
+        //false
+        $this->assertSame(0, count(array_diff ([
+            1,
+            2,
+            3,
+            'a',
+            'b',
+        ], [
+            'a',
+            3,
+            1,
+            2,
+        ])));
+  ```
 ## 메소드
 * setup() : 테스트 prepare 작업내용 기술
   - 테스트 클래스 단위로 실행되지 않고, 테스트메소드 단위로 실행됨. 
