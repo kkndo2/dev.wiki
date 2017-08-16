@@ -20,4 +20,12 @@ vendor/
 ```
 
 # 기존 프로젝트 깃에 처음 올리기
-http://cpdev.tistory.com/60
+* 깃허브에 원격 레파지토리 새로 생성 ( 리드미 생성하지않음. 초기화 X )
+* 로컬PC 의 프로젝트 디렉토리에서 git bash 실행
+  ```
+  git init
+  git add .
+  git commit -m "first commit"
+  git remote add origin <<repository url>>.git
+  git push origin master
+  ```
