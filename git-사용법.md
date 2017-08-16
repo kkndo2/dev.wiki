@@ -18,3 +18,6 @@ git clone https://github.com/kkndo2/monolog.git
 .idea/
 vendor/
 ```
+
+# 기존 프로젝트 깃에 처음 올리기
+http://cpdev.tistory.com/60
