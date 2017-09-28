@@ -29,6 +29,9 @@ vendor/
   git remote add origin <<repository url>>.git
   git push origin master
   ```
+# 워격저장소에있는 새로운 브랜치 로컬브랜치로 추가
+* fetch
+* 원격 브랜치를 로컬브랜치로 체크아웃
 
 # 깃 워크플로우
 ## 브랜치에서 작업 종료 후 메인브랜치로 병합
