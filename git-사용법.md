@@ -29,3 +29,16 @@ vendor/
   git remote add origin <<repository url>>.git
   git push origin master
   ```
+
+# 깃 워크플로우
+## 브랜치에서 작업 종료 후 메인브랜치로 병합
+* https://backlogtool.com/git-tutorial/kr/stepup/stepup2_4.html
+* 순서
+  - 브랜치 커밋 후 , PUSH, 편집기 종료.
+  - 메인브랜치로 이동 , 혹시모르니 PULL, 머지
+    ```
+    git checkout master
+    git pull
+    git merge branch_name
+    ```
+## hotfix 작업순서
