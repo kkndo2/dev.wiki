@@ -41,4 +41,5 @@ vendor/
     git pull
     git merge branch_name
     ```
+  - 병합이 완료된 메인브랜치에 태그작성 후, 해당 태그로 배포
 ## hotfix 작업순서
