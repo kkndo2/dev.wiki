@@ -52,3 +52,36 @@
 
     INSERT INTO test_bls(u,t,b) VALUES (3,3,'333'); --   대기중 (락걸림)
     ```
+
+
+* 인덱스가 설정된 2개 칼럼을 조건으로 준 경우
+  - 테이블 생성
+    ```sql
+    CREATE TABLE `test_bls`(  
+      `id` INT NOT NULL AUTO_INCREMENT,
+      u INT NOT NULL,
+      t INT NOT NULL,
+      b VARCHAR(10) NOT NULL,
+      PRIMARY KEY (`id`),
+      INDEX idx_u_t (u,t)
+    );
+    ```
+  - 트랜잭션 A `SELECT * FROM test_bls WHERE u=1 AND t=1 FOR UPDATE;` 일때, 트랜잭션 B 에서
+    ```sql
+    SELECT * FROM test_bls WHERE u=1 AND t=1 FOR UPDATE; -- 조회성공
+    -- 단순 칼럼 조건과 마찬가지로 인덱스 설정되어있어도, 데이터없으면 SELECT 에 대해서 락걸리지 않음. 
+
+    INSERT INTO test_bls(u,t,b) VALUES (1,1,'111'); -- 대기중 (락걸림)
+    ```
+  - 인서트 처리 ` INSERT INTO test_bls(u,t,b) VALUES (2,2,'222');` 후
+  - 트랜잭션 A `SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE;` 일때, 트랜잭션 B 에서
+    ```sql
+    -- 테이블에 id = 1, 2 만 데이터가 있는 상태
+    SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE; -- 
+    SELECT * FROM test_bls WHERE u=2 FOR UPDATE; -- 
+    SELECT * FROM test_bls WHERE u=3 AND t=3 FOR UPDATE; -- 
+    SELECT * FROM test_bls WHERE u=3 FOR UPDATE; -- 
+    -- 테이블 모든 레코드에대해서 락걸리는 것 같다
+
+    INSERT INTO test_bls(u,t,b) VALUES (3,3,'333'); --   
+    ```
