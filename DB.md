@@ -85,4 +85,15 @@
     -- 인덱스가 설정되면, 해당 데이터가 조건에 포함된 경우에만 SELECT 락이 걸림.
 
     INSERT INTO test_bls(u,t,b) VALUES (3,3,'333'); --  대기중 (락걸림)
+    -- 인덱스가 되더라도, 인서트문은 전체 테이블에대해서 락이 걸림.
+
+    UPDATE test_bls SET b='aaa' WHERE u=2 AND t=2; -- 대기중 (락걸림)
+    UPDATE test_bls SET b='aaa' WHERE u=2 ;  -- 대기중 (락걸림)
+
+    UPDATE test_bls SET b='bbb' WHERE u=3 AND t=3; -- 업데이트 성공
+    UPDATE test_bls SET b='bbb' WHERE u=3; -- 업데이트 성공
+
+    UPDATE test_bls SET b='ccc'; -- 대기중 (락걸림)
+    -- 인덱스가 설정되면, 해당데이터가 조건으로 포함된 경우에만 UPDATE 락이걸림
+
     ```
