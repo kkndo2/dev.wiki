@@ -21,3 +21,18 @@
   
   SELECT * FROM test_bls WHERE id IN (2, 3, 1) FOR UPDATE; -- -- 대기중 (select 락걸림)
   ```
+
+* 인덱스가 설정되지 않은 2개 칼럼을 조건으로 준 경우
+  - 테이블 생성
+    ```sql
+    CREATE TABLE `test_bls`(  
+      `id` INT NOT NULL AUTO_INCREMENT,
+      u INT NOT NULL,
+      t INT NOT NULL,
+      b VARCHAR(10) NOT NULL,
+      PRIMARY KEY (`id`)
+    );
+    ```
+  - 트랜잭션 A `SELECT * FROM test_bls WHERE u=1 AND t=1 FOR UPDATE;`
+  - 트랜잭션 B `SELECT * FROM test_bls WHERE u=1 AND t=1 FOR UPDATE;` : 정상조회 
+    > 테이블에 데이터가 하나도 없으면 레코드락 걸리지 않는 것 같다... 
