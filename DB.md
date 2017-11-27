@@ -93,6 +93,12 @@
     UPDATE test_bls SET b='bbb' WHERE u=3 AND t=3; -- 업데이트 성공
     UPDATE test_bls SET b='bbb' WHERE u=3; -- 업데이트 성공
 
+    UPDATE test_bls SET b='bbb' WHERE u=6 AND t=6; -- 업데이트 성공
+    UPDATE test_bls SET b='bbb' WHERE u=2 AND t=6; -- 업데이트 성공 (없는데이터 )
+    UPDATE test_bls SET b='bbb' WHERE u=2 AND t=3; -- 업데이트 성공 (실제로 존재하는 데이터)
+    UPDATE test_bls SET b='bbb' WHERE u=6 AND t=2; -- 업데이트 성공
+
+
     UPDATE test_bls SET b='ccc'; -- 대기중 (락걸림)
     -- 인덱스가 설정되면, 해당데이터가 조건으로 포함된 경우에만 UPDATE 락이걸림
 
