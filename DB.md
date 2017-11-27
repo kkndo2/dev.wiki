@@ -43,6 +43,12 @@
   - 인서트 처리 ` INSERT INTO test_bls(u,t,b) VALUES (2,2,'222');` 후
   - 트랜잭션 A `SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE;` 일때, 트랜잭션 B 에서
     ```sql
+    -- 테이블에 id = 1, 2 만 데이터가 있는 상태
     SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE; -- 대기중 (락걸림)
+    SELECT * FROM test_bls WHERE u=2 FOR UPDATE; -- 대기중 (락걸림)
+    SELECT * FROM test_bls WHERE u=3 AND t=3 FOR UPDATE; -- 대기중 (락걸림)
+    SELECT * FROM test_bls WHERE u=3 FOR UPDATE; -- 대기중 (락걸림)
+    -- 테이블 모든 레코드에대해서 락걸리는 것 같다
 
-    INSERT INTO test_bls(u,t,b) VALUES (3,3,'333'); --     ```
+    INSERT INTO test_bls(u,t,b) VALUES (3,3,'333'); --   대기중 (락걸림)
+    ```
