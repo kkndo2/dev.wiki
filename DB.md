@@ -36,3 +36,4 @@
   - 트랜잭션 A `SELECT * FROM test_bls WHERE u=1 AND t=1 FOR UPDATE;`
   - 트랜잭션 B `SELECT * FROM test_bls WHERE u=1 AND t=1 FOR UPDATE;` : 정상조회 
     > 테이블에 데이터가 하나도 없으면 레코드락 걸리지 않는 것 같다... 
+  - 트랜잭션 B `INSERT INTO test_bls(u,t,b) VALUES (1,1,'111');` : 대기중 (락걸림)
