@@ -102,4 +102,13 @@
     UPDATE test_bls SET b='ccc'; -- 대기중 (락걸림)
     -- 인덱스가 설정되면, 해당데이터가 조건으로 포함된 경우에만 UPDATE 락이걸림
 
+
+    DELETE FROM test_bls WHERE u=2 AND t=2 ; -- 대기중 (락걸림)
+    DELETE FROM test_bls WHERE u=2;  -- 대기중 (락걸림)
+    DELETE FROM test_bls ;  -- 대기중 (락걸림)
+    
+    DELETE FROM test_bls WHERE u=3 AND t=3 ; -- 삭제 성공
+    DELETE FROM test_bls WHERE u=3; -- 삭제 성공
+    DELETE FROM test_bls WHERE u=2 AND t=3; -- 삭제 성공
+    -- 인덱스가 설정되면, 해당데이터가 조건으로 포함된 경우에만 delete 락이 걸림
     ```
