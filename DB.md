@@ -8,7 +8,7 @@
     - `SELECT * FROM TABLE WHERE ID=1 FOR UPDATE` : 조회 대기중(X)
     - `SELECT * FROM TABLE WHERE ID=1 LOCK IN SHARE MODE` : 조회 대기중(X)
 * 트랜잭션 A 에서 `SELECT * FROM test_bls WHERE id=1 FOR UPDATE;` 을 실행한 경우, 트랜잭션 B에서의 조회결과
-  ```
+  ```sql
   SELECT * FROM test_bls FOR UPDATE; -- 조회 대기중(X)
 
   SELECT * FROM test_bls WHERE id <> 1 FOR UPDATE; -- 조회 대기중(X)  
