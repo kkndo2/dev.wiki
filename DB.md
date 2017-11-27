@@ -43,6 +43,6 @@
   - 인서트 처리 ` INSERT INTO test_bls(u,t,b) VALUES (2,2,'222');` 후
   - 트랜잭션 A `SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE;` 일때, 트랜잭션 B 에서
     ```sql
-    SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE; -- 
+    SELECT * FROM test_bls WHERE u=2 AND t=2 FOR UPDATE; -- 대기중 (락걸림)
 
     INSERT INTO test_bls(u,t,b) VALUES (3,3,'333'); --     ```
