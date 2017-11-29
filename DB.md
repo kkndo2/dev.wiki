@@ -1,4 +1,5 @@
 # 트랜잭션 & 잠금
+* innoDB 잠금 설명 : https://dev.mysql.com/doc/refman/5.7/en/innodb-locks-set.html
 * `SELECT ... LOCK IN SHARE MODE`
   - 해당 트랜잭션이 종료될때까지 , 다른 트랜잭션의 데이터변경 (delete, update 등.. ) 락걸림. 
 * `SELECT ... FOR UPDATE`
