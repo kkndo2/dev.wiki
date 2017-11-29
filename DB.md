@@ -1,5 +1,6 @@
 # 트랜잭션 & 잠금
 * innoDB 잠금 설명 : https://dev.mysql.com/doc/refman/5.7/en/innodb-locks-set.html
+  - `Delete from ... where` : 검색에서 마주치는 모든행을 잠근다고함. (테이블 잠금식으로 동작할 것 같음), 인덱스  사용하면 해당 인덱스에 연관된 행만 잠김
 * `SELECT ... LOCK IN SHARE MODE`
   - 해당 트랜잭션이 종료될때까지 , 다른 트랜잭션의 데이터변경 (delete, update 등.. ) 락걸림. 
 * `SELECT ... FOR UPDATE`
