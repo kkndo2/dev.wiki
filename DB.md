@@ -1,4 +1,7 @@
-# 트랜잭션 & 잠금
+## foreign key & index
+* innoDB 의 경우, 외래키를 생성하면 테이블에 해당외래키에 대한 인덱스가자동으로 생성됨 
+  > innoDB 외의 다른 타입은 외래키기능 지원여부에 따라 다를 수 있음. 
+## 트랜잭션 & 잠금
 * innoDB 잠금 설명 : https://dev.mysql.com/doc/refman/5.7/en/innodb-locks-set.html
   - `Delete from ... where` : 검색에서 마주치는 모든행을 잠근다고함. (테이블 잠금식으로 동작할 것 같음), 인덱스  사용하면 해당 인덱스에 연관된 행만 잠김
 * `SELECT ... LOCK IN SHARE MODE`
