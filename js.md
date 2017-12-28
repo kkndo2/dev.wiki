@@ -4,3 +4,7 @@
 
 ## promise
 * http://programmingsummaries.tistory.com/325
+* ie는 promise 기능을 지원하지 않음
+  - ES5 에서 promise 기능을 사용할 수 있는 외부 라이브러리 Bluebird 를 사용해야함
+  - http://bluebirdjs.com/docs/getting-started.html
+  - https://stackoverflow.com/questions/36016327/how-to-make-promises-work-in-ie11
