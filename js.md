@@ -2,6 +2,22 @@
 
 > javascript 관련
 
+## js 명세
+
+* ES5 (ECMAScript 5) : 기존에 사용되던 js
+* ES6 (ECMAScript 2015) : ie 에서 대부분의 명세를 지원안함 (ie11도 마찬가지), babel 이나 polyfill 같은거 써야함
+  * 브라우저별 지원 현황 : <http://kangax.github.io/compat-table/es6/>
+* ES7 (ECMAScript 2016)
+* ES8 (ECMAScript 2017)
+
+## js 모듈
+
+* 참고 : <http://d2.naver.com/helloworld/2809766> `모듈` 부분
+
+## 경향
+
+* 참고 : <http://d2.naver.com/helloworld/2809766>
+
 ## 코드 스니펫
 
 * <https://codepen.io/>
