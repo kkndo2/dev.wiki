@@ -14,6 +14,16 @@
 
 * 참고 : <http://d2.naver.com/helloworld/2809766> `모듈` 부분
 
+### 웹팩
+
+* 참고 : <http://d2.naver.com/helloworld/0239818>
+* getting-started : <https://webpack.js.org/guides/getting-started/#basic-setup>
+
+## nodejs (npm)
+
+* 웹서버 구동 : <https://webisfree.com/2017-10-30/nodejs%EB%A1%9C-%EA%B0%84%EB%8B%A8%ED%95%9C-%EC%9B%B9%EC%84%9C%EB%B2%84-%EA%B5%AC%EC%B6%95%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95-%EB%B0%8F-%EC%98%88%EC%A0%9C%EB%B3%B4%EA%B8%B0>
+* express 로 웹서버 구동 : <https://velopert.com/294>
+
 ## 경향
 
 * 참고 : <http://d2.naver.com/helloworld/2809766>
