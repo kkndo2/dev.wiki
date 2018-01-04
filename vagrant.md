@@ -153,3 +153,4 @@
 * vagrant 패키징 : https://oddpoet.net/blog/2014/04/11/share-vagrant-box/
 * 버쳐박스 패키징 : https://www.vagrantup.com/docs/virtualbox/boxes.html
 * 우분투 서버 패키징과정 정리잘된 문서 : https://blog.engineyard.com/2014/building-a-vagrant-box
+* 가상os 용량부족할때 : https://tuhrig.de/resizing-vagrant-box-disk-space/
