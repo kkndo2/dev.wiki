@@ -12,4 +12,5 @@
 ## VSCODE
 * https://code.visualstudio.com/
 * 패키지
-  - ㅇ
+  - https://brendaniel.github.io/2017/10/18/VSCode-%EC%B6%94%EC%B2%9C-%ED%8C%A8%ED%82%A4%EC%A7%80/
+  - https://www.vobour.com/book/view/ppwoS3MxGzSs5LxsA
