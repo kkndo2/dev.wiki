@@ -53,3 +53,8 @@
   * <https://brendaniel.github.io/2017/10/18/VSCode-%EC%B6%94%EC%B2%9C-%ED%8C%A8%ED%82%A4%EC%A7%80/>
   * <https://www.vobour.com/book/view/ppwoS3MxGzSs5LxsA>
 * 마크다운 관련 : <https://code.visualstudio.com/Docs/languages/markdown>
+
+## linter
+
+* 참고 : <https://subicura.com/2016/07/11/coding-convention.html>
+* eslint vue개발용 설정 : <https://github.com/vuejs/eslint-config-vue>
