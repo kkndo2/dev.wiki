@@ -9,6 +9,7 @@
   * 브라우저별 지원 현황 : <http://kangax.github.io/compat-table/es6/>
 * ES7 (ECMAScript 2016)
 * ES8 (ECMAScript 2017)
+* 참고 : 바벨에 설명잘되어있음. <https://babeljs.io/>
 
 ## js 모듈
 
