@@ -13,6 +13,7 @@
 ## js 모듈
 
 * 참고 : <http://d2.naver.com/helloworld/2809766> `모듈` 부분
+* 웹팩과 바벨의 관계 : <https://github.com/FEDevelopers/tech.description/wiki/(ES6)-webpack%EA%B3%BC-Babel%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%98%EC%97%AC-ES6-%EA%B0%84%EB%8B%A8%ED%95%9C-%EC%82%AC%EC%9A%A9%ED%99%98%EA%B2%BD-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0>
 
 ### 웹팩
 
