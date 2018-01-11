@@ -57,8 +57,13 @@ vendor/
     git checkout master
     git pull
     git merge branch_name
+    git push origin master
     ```
-  * 병합이 완료된 메인브랜치에 태그작성 후, 해당 태그로 배포
+  * 메인브랜치에 태그작성 후, 해당 태그 원격저장소에 푸시 후 해당 태그로 배포
+    ```bash
+    git tag v0.3 -m '태그설명'
+    git push origin v0.3
+    ```
 
 ### hotfix 작업순서
 
@@ -72,3 +77,6 @@ vendor/
 * 메인브랜치에 hotfix 태그작성 후 배포
 * 개발PC hotfix 브랜치 디렉토리 제거 
 * 기존작업브랜치에서 메인브랜치 PULL
+
+## 참고자료
+* 그림섞인 설명 : <http://rogerdudler.github.io/git-guide/index.ko.html>
