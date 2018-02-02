@@ -154,3 +154,18 @@
 * 버쳐박스 패키징 : https://www.vagrantup.com/docs/virtualbox/boxes.html
 * 우분투 서버 패키징과정 정리잘된 문서 : https://blog.engineyard.com/2014/building-a-vagrant-box
 * 가상os 용량부족할때 : https://tuhrig.de/resizing-vagrant-box-disk-space/
+
+## CPU 바이오스 설정으로인해, 버쳐박스 가상화 실패할때
+vagrant 나 virturebox 실행시, 아래와같은 형식의 오류가 남
+```bash
+There was an error while executing `VBoxManage`, a CLI used by Vagrant
+for controlling VirtualBox. The command and stderr is shown below.
+
+Command: ["startvm", "d2a7c89a-81ac-4a58-9f18-1fca24b69532", "--type", "headless"]
+
+Stderr: VBoxManage.exe: error: VT-x is disabled in the BIOS for all CPU modes (VERR_VMX_MSR_ALL_VMX_DISABLED)
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface IConsole
+```
+
+이런경우, cpu에서 가상화모드를 on 시켜야한다고 함. 
+참고 : <https://stackoverflow.com/questions/33304393/vt-x-is-disabled-in-the-bios-for-both-all-cpu-modes-verr-vmx-msr-all-vmx-disabl>
