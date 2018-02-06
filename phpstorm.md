@@ -2,6 +2,10 @@
 
 > php 스톰 사용 / 설정
 
+## terminal 을 git-bash 로 설정
+
+* <https://bobsguides.com/blog.html/2014/10/23/git-bash-inside-phpstorm/>
+
 ## linter
 
 * 설정방법 : <https://confluence.jetbrains.com/display/PhpStorm/PHP+Code+Sniffer+in+PhpStorm#PHPCodeSnifferinPhpStorm-InstallingviaComposer>
