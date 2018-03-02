@@ -16,3 +16,9 @@
 * 참고 
   * <http://php.net/manual/kr/ini.core.php#ini.precision>
   * <https://github.com/PHPOffice/PHPExcel/issues/905>
+* 해결
+  ```php
+  $excel = Excel::create($file_name, function (LaravelExcelWriter $excel) use ($form, $dto) {
+            ini_set ( 'precision' , 14);
+  });
+  ```
