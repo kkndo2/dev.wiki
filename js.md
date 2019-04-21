@@ -26,6 +26,82 @@
 * 웹서버 구동 : <https://webisfree.com/2017-10-30/nodejs%EB%A1%9C-%EA%B0%84%EB%8B%A8%ED%95%9C-%EC%9B%B9%EC%84%9C%EB%B2%84-%EA%B5%AC%EC%B6%95%ED%95%98%EB%8A%94-%EB%B0%A9%EB%B2%95-%EB%B0%8F-%EC%98%88%EC%A0%9C%EB%B3%B4%EA%B8%B0>
 * express 로 웹서버 구동 : <https://velopert.com/294>
 
+### nodejs > babel > 바벨 구조
+
+* nodejs > `npx webpack` 으로 웹팩cli 호출
+  * nodejs 는 CommonJS 명세(`require`/`module.exports`)의 모듈구문만 지원함.
+  * (`babel` 을 사용해서 트랜스파일링 하는 경우에는 `import` 구문 사용가능)
+* webpack > `webpack.config.js` 에서 `babel-loader` 설정해서 js파일을 babel-loader로 처리
+  * `webpack.config.js`
+    ```js
+    const path = require('path');
+    const CleanWebpackPlugin = require('clean-webpack-plugin');
+
+    module.exports = {
+        entry: {
+            promise: './babel-src/promise.js'
+        },
+        plugins: [
+            new CleanWebpackPlugin()
+        ],
+        output: {
+            filename: '[name].js',
+            path: path.resolve(__dirname, 'final-dist')
+        },
+        module: {
+            rules: [
+                {
+                    test: /\.m?js$/,
+                    exclude: /(node_modules|bower_components)/,
+                    use: {
+                    loader: 'babel-loader',
+                    options: {
+                        configFile: './babel.config.js'
+                    }
+                    }
+                },
+                {
+                    test: /\.css$/,
+                    use: [
+                        'style-loader',
+                        'css-loader'
+                    ]
+                },
+                {
+                    test: /\.png$/,
+                    use: [
+                        'file-loader'
+                    ]
+                }
+            ]
+        }
+    };
+    ```
+* babel > `babel.config.js` 에서, `useBuiltIns` 설정해서, 폴리필이 최종 배포되는 js에 포함되도록함
+  * babel에서 제공하는 트랜스파일링은 import 등의 모듈구문만 빼고 다른 것들은 다 트랜스파일링 됨.
+  * Promise 등의 기능은 트랜스파일링이 아니라, 폴리필로 처리함.
+  * `babel.config.js` 설정
+    ```js
+    const presets = [
+        [
+        "@babel/env",
+        {
+            targets: {
+            ie: "8",
+            //edge: "17",
+            //firefox: "60",
+            chrome: "67",
+            //safari: "11.1",
+            },
+            useBuiltIns: "usage",
+            corejs: 3
+        },
+        ],
+    ];
+    
+    module.exports = { presets };
+    ```
+
 ## 경향
 
 * 참고 : <http://d2.naver.com/helloworld/2809766>
