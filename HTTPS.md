@@ -26,14 +26,18 @@
     * 서비스의 정보 (인증서를 발급한 CA, 서비스 도메인 등..)
     * 서버측 공개키 (`신청하는 업체의 공개키`, 공개키 암호화 방법)
   * 인증서의 공개키 / 도메인 등의 정보는 CA로부터 인증서를 구입할때 제출
+  * 루트인증서(`*.crt`) : 구버전의 브라우저도 알고있는 공인된 인증기관(최상위기관)의 인증서
+  * 체인인증서(`*.crt`) : `루트인증서` 와 최종적으로 발급받는 `업체의 인증서` 사이에 중간역할을 하는 인증기관의 인증서, 인증서 루트인증기관이 모든 인증서 발급을 할 수 없으니, 상위업체(루트)의 인증을 받은 뒤 실제 사용 업체들에게 인증서를 발급해 주는 듯. 인증서 발급업체별로, 루트인증서와 체인인증서를 묶어서 주기도하고 따로주기도 한다고 함. 
+  * 도메인 인증서 : 사용하려고하는 업체가 발급받은 인증서. 정확한 용어는 아닌듯. 검색되는 페이지마다 부르는 용어가 다르다. 어쨋든 애플리케이션 서버 본인의 인증서.
+  * 풀체인인증서 : 실제 서비스시에는 루트인증서와 체인인증서, 그리고 도메인인증서를 묶어서 하나의 인증서로 제공을 해야, 구버전이나 모바일 브라우저에서는 중간업체(체인)에 대한 인증서를 보유하고있지않고, 루트인증서만 보유하고있기때문에, 루트~체인~도메인 의 모든 인증서를 하나로 합쳐서 서비스해야, 문제가 없다고 함.
+* CSR : 인증업체에 인증서 발급을 신청하기위한 정보가 담긴 파일
 * CA 리스트
   * 브라우저들은 공인된 CA리스트와 각 CA의 공개키를 알고있다.
 * SSL은 공개키 와 대칭키를 혼합해서 사용함.
-  * 클라이언트의 실제 요청내용은 대칭키 방식으로 암호화되서 전송되며,
-  * `session key` 를 키값으로 사용해서 암호화한다.
-  * 실제 요청은 컴퓨터 자원이 적게 소모되는 `대칭키 방식`으로 암호화를 하고,
+  * 클라이언트의 실제 요청내용은  `session key` 를 키값으로 한 대칭키 방식으로 암호화되서 전송된다.
+  * 실제 요청처리는 컴퓨터 자원이 적게 소모되는 `대칭키 방식`으로 암호화를 하고,
   * 그 `대칭키 방식의 키를 상대에게 전송할때`는 노출의 위험이 있기 때문에, 컴퓨터 자원이 많이 소모되고 느리지만, 안전한 `공개키 방식`으로 `대칭키의 키를 전달`한다.
-* `session key` 는
+* Diffie Hellman key : <https://rsec.kr/?p=242>
 
 ## 구조
 
@@ -69,13 +73,7 @@
   (예전처럼 속도이슈 없다고 함)
 * http://www.econovill.com/news/articleView.html?idxno=309031
 
-## 무료 인증서 발급
 
-* <https://letsencrypt.org/>
-* <https://certbot.eff.org/lets-encrypt/ubuntuxenial-nginx>
-* <https://happist.com/561215/lets-encrypt-ssl-%EC%9D%B8%EC%A6%9D%EC%84%9C-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%ED%8C%81-6%EA%B0%80%EC%A7%80/>
-* <https://findstar.pe.kr/2018/09/08/lets-encrypt-certificates-rate-limit/>
-* <https://kr.minibrary.com/353/>
 
 ## 로컬 개발환경에서의 ssl 설정
 
@@ -145,7 +143,7 @@ countryName                     = Country Name (2 letter code)
 countryName_default             = KR
 countryName_min                 = 2
 countryName_max                 = 2
- 
+
 # 회사명 입력
 organizationName              = Organization Name (eg, company)
 organizationName_default      = kkndo2 Inc.
@@ -159,3 +157,159 @@ commonName                     = localhost
 commonName_default             = Self Signed CA
 commonName_max                 = 64 
 ```
+
+* 도메인(서버) 인증서 생성
+
+```bash
+# 루트계정
+su
+
+# 도메인의 개인키 생성
+openssl genrsa -out /etc/tls/localhost.key 2048
+
+# 권한 수정
+chmod 600 /etc/tls/localhost.key
+
+# 인증서 요청 conf 파일 생성
+nano /etc/tls/localhost.conf
+
+# CSR 생성
+openssl req -new  -key /etc/tls/localhost.key -out /etc/tls/localhost.csr -config localhost.conf
+
+# 인증서 생성
+openssl x509 -req -days 1825 -extensions v3_user -in /etc/tls/localhost.csr \
+-CA /etc/tls/dev-rootca.crt -CAcreateserial \
+-CAkey  /etc/tls/dev-rootca.key \
+-out /etc/tls/localhost.crt  -extfile localhost.conf
+```
+
+* localhost.conf
+
+```conf
+[ req ]
+default_bits            = 2048
+default_md              = sha1
+default_keyfile         = localhost.key
+distinguished_name      = req_distinguished_name
+extensions             = v3_user
+## 인증서 요청시에도 extension 이 들어가면 authorityKeyIdentifier 를 찾지 못해 에러가 나므로 막아둔다.
+## req_extensions = v3_user
+ 
+[ v3_user ]
+# Extensions to add to a certificate request
+basicConstraints = CA:FALSE
+authorityKeyIdentifier = keyid,issuer
+subjectKeyIdentifier = hash
+keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+## SSL 용 확장키 필드
+extendedKeyUsage = serverAuth,clientAuth
+subjectAltName          = @alt_names
+[ alt_names]
+## Subject AltName의 DNSName field에 SSL Host 의 도메인 이름을 적어준다.
+## 멀티 도메인일 경우 *.lesstif.com 처럼 쓸 수 있다.
+DNS.1   = localhost
+ 
+[req_distinguished_name ]
+countryName                     = Country Name (2 letter code)
+countryName_default             = KR
+countryName_min                 = 2
+countryName_max                 = 2
+
+# 회사명 입력
+organizationName              = Organization Name (eg, company)
+organizationName_default      = kkndo2 Inc.
+  
+# 부서 입력
+organizationalUnitName          = Organizational Unit Name (eg, section)
+organizationalUnitName_default  = 
+  
+# SSL 서비스할 domain 명 입력
+commonName                      = Common Name (eg, your name or your server's hostname)
+commonName_default             = localhost
+commonName_max                  = 64
+```
+
+### nginx - ssl 적용
+
+* <https://www.lesstif.com/pages/viewpage.action?pageId=27984443>
+* <https://twpower.github.io/44-set-free-https-by-using-letsencrypt>
+  
+* 루트 & 도메인인증서 하나로 연결
+  
+```bash
+  cat /etc/tls/localhost.crt /etc/tls/dev-rootca.crt > /etc/tls/chain.crt
+```
+
+* dh-param.pem 생성 : 이거 생성안하면 nginx 에서 `nginx -t` 로 검사할때 오류남
+  
+```bash
+openssl dhparam -dsaparam -out /etc/ssl/certs/dhparam.pem 4096
+```
+
+* Nginx 설정 `nano /etc/nginx/sites-available/default`
+
+```conf
+server{
+    ...
+    listen 443 ssl;
+
+    server_name [domain] [another_domain];
+
+    ssl_certificate /etc/tls/chain.crt;
+    ssl_certificate_key /etc/tls/localhost.key;
+    ...
+}
+
+server{
+    ...
+    ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+    ssl_prefer_server_ciphers on;
+    ssl_dhparam /etc/ssl/certs/dhparam.pem;
+    ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:AES:CAMELLIA:DES-CBC3-SHA:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!aECDH:!EDH-DSS-DES-CBC3-SHA:!EDH-RSA-DES-CBC3-SHA:!KRB5-DES-CBC3-SHA';
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:50m;
+    ssl_stapling on;
+    ssl_stapling_verify on;
+    add_header Strict-Transport-Security max-age=15768000;
+    ...
+}
+
+server {
+    listen 80;
+    server_name localhost;
+    return 301 https://$host$request_uri;
+}
+```
+
+* Nginx 재실행
+  
+```bash
+# nginx 설정 문법확인
+nginx -t
+
+# 서비스 재시작
+service nginx reload
+```
+
+* Vagrantfile 수정 : vagrant에 ssl 포트 연결해줘야함.
+
+```yaml
+# 로컬에 ssl 포트를 가상으로 연결
+config.vm.network "forwarded_port", guest: 443, host: 443
+```
+
+* 여기까지하면 크롬에서 https://localhost 로 접속됨
+  * 크롬에서 안전하지 않은 페이지로 https 실행중인 상태
+* Windows 에 `self signed 루트인증서`를 안전한 인증서로 등록
+  * `cmd` > 관리자 권한으로 실행 > `certutil -addstore -f “ROOT” d:\dev-rootca.crt`
+  * 이거까지하면, 크롬에서 안전한 인증서로 표시됨  (빨간경고 없어짐)
+
+## 무료 인증서 발급
+
+* <https://letsencrypt.org/>
+* <https://certbot.eff.org/lets-encrypt/ubuntuxenial-nginx>
+* <https://happist.com/561215/lets-encrypt-ssl-%EC%9D%B8%EC%A6%9D%EC%84%9C-%EC%84%A4%EC%B9%98-%EB%B0%8F-%ED%99%9C%EC%9A%A9-%ED%8C%81-6%EA%B0%80%EC%A7%80/>
+* <https://findstar.pe.kr/2018/09/08/lets-encrypt-certificates-rate-limit/>
+* <https://kr.minibrary.com/353/>
+* <https://www.kudryavka.me/?p=7>
+* 설명잘됨 : <https://blog.inidog.com/p/201901062488>
