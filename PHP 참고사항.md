@@ -23,3 +23,9 @@
             ini_set('precision', 14);
   });
   ```
+
+## json_encode 소수점 표현문제
+
+* 문제 case : `json_encode(1.82)` => `1.8199999999999998` 으로 변환
+* <https://stackoverflow.com/questions/42981409/php7-1-json-encode-float-issue/43056278>
+* 해결 : `php.ini` 의 `serialize_precision = -1` 설정
