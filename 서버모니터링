@@ -1,0 +1,10 @@
+# 서버모니터링
+
+* 서버모니터링
+* 웹로그분석
+
+## telegraf
+
+* 시스템 모니터링 도구
+* 도커안에서 실행될경우, 도커 컨테이너의 매트릭스를 분석함. 호스트의 매트릭스를 분석하는 것에대한 글
+  * <https://www.jacobtomlinson.co.uk/monitoring/2016/06/23/running-telegraf-inside-a-container/>

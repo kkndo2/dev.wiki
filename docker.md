@@ -7,6 +7,7 @@
   * 윈도우나 맥에선 가상머신을 이용해서 동작한다고 함
   * 윈도우의 경우, `VirtualBox`를 통해서 동작함
   * 기존에 설치된 `VirtualBox` 에는 도커용 리눅스가 확인안되는걸 봐서는, 도커설치시, 기존 `VirtualBox` 와는 별도로 독립적인 `VirtualBox`를 구성해서 사용하는 듯함.
+  * 윈도우에 설치 후 , 메뉴중에 `Switch to Windows Containers`, `Switch to Linux Containers` 가 있는데, 윈도우에서 바로 도커를 실행할지, 리눅스 가상OS에서 도커를 실행할지.. 뭐 그런 거라 함
 * 컨테이너 :
   * 실행환경을 컨테이너로 추상화함
   * 가상화개념이지만, 기존 virtual-box 와 같은 os 가상화와 다르다고 함 
