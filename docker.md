@@ -29,22 +29,18 @@
   * 무료라고함
 * `kitematic`
   * 현재 로컬PC에 설치된 이미지 / 컨테이너를 관리할 수 있는 tool ? 
-
-### 참고
-
-* <https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html>
+* 참고링크
+  * <https://subicura.com/2017/01/19/docker-guide-for-beginners-1.html>
 
 ## 윈도우 도커설치
 
 * `Docker Desktop for Windows` 다운
 * 설치
   * 완료되면 cmd 에서 `docker version` 을 쳐서 클라이언트정보와 서버정보 나오는지 확인
-
-### 참고
-
-* <https://steemit.com/kr/@mystarlight/docker>
-* <https://subicura.com/2017/01/19/docker-guide-for-beginners-2.html>
-* <https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows>
+* 참고링크
+  * <https://steemit.com/kr/@mystarlight/docker>
+  * <https://subicura.com/2017/01/19/docker-guide-for-beginners-2.html>
+  * <https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows>
 
 ## vscode(개발환경)
 
