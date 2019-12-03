@@ -40,9 +40,14 @@
 * 설치
   * 완료되면 cmd 에서 `docker version` 을 쳐서 클라이언트정보와 서버정보 나오는지 확인
 
-
 ### 참고
 
 * <https://steemit.com/kr/@mystarlight/docker>
 * <https://subicura.com/2017/01/19/docker-guide-for-beginners-2.html>
 * <https://docs.docker.com/docker-for-windows/install/#download-docker-for-windows>
+
+## vscode(개발환경)
+
+도커로 이미지띄운다음에 vscode로 작업할때 환경설정 관련
+
+* <https://curioso365.tistory.com/100>
