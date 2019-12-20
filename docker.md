@@ -47,3 +47,7 @@
 도커로 이미지띄운다음에 vscode로 작업할때 환경설정 관련
 
 * <https://curioso365.tistory.com/100>
+
+## 기타 참고링크
+
+* 디스크용량늘리기 : <https://m.blog.naver.com/PostView.nhn?blogId=alice_k106&logNo=220434189995&proxyReferer=https%3A%2F%2Fwww.google.com%2F>
