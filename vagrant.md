@@ -1,7 +1,9 @@
 # Vagrant
 
 ## 우분투서버 box이미지 제작
+
 ### 초기 box이미지 생성
+
 * VirtualBox - 우분투 서버 설치
   > 예제에서는 16.04 LTS 버전으로 설치함.
 * 설치할때, 계정을 vagrant / vagrant 로 설정
@@ -169,3 +171,58 @@ VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap,
 
 이런경우, cpu에서 가상화모드를 on 시켜야한다고 함. 
 참고 : <https://stackoverflow.com/questions/33304393/vt-x-is-disabled-in-the-bios-for-both-all-cpu-modes-verr-vmx-msr-all-vmx-disabl>
+
+##  ssh접속 timeout 문제
+
+`vagrant up` 동작시,  
+
+```txt
+$ vagrant up
+Bringing machine 'default' up with 'virtualbox' provider...
+==> default: Importing base box 'goyolo-1804-v3'...
+==> default: Matching MAC address for NAT networking...
+==> default: Setting the name of the VM: goyolo_default_1588907030050_5979
+==> default: Clearing any previously set network interfaces...
+==> default: Preparing network interfaces based on configuration...
+    default: Adapter 1: nat
+==> default: Forwarding ports...
+    default: 80 (guest) => 8080 (host) (adapter 1)
+    default: 3306 (guest) => 3306 (host) (adapter 1)
+    default: 22 (guest) => 2222 (host) (adapter 1)
+==> default: Booting VM...
+==> default: Waiting for machine to boot. This may take a few minutes...
+    default: SSH address: 127.0.0.1:2222
+    default: SSH username: vagrant
+    default: SSH auth method: private key
+Timed out while waiting for the machine to boot. This means that
+Vagrant was unable to communicate with the guest machine within
+the configured ("config.vm.boot_timeout" value) time period.
+
+If you look above, you should be able to see the error(s) that
+Vagrant had when attempting to connect to the machine. These errors
+are usually good hints as to what may be wrong.
+
+If you're using a custom box, make sure that networking is properly
+working and you're able to connect to the machine. It is a common
+problem that networking isn't setup properly in these boxes.
+Verify that authentication configurations are also setup properly,
+as well.
+
+If the box appears to be booting properly, you may want to increase
+the timeout ("config.vm.boot_timeout") value.
+```
+
+이렇게 실패하는경우, 
+호스트(2222) 에서 게스트(22)로 포트포워딩 되어있는데,
+원인은 알 수 없지만, 3000 번대 이상의 포트를 사용하면 문제가해결됨.
+2000번대 포트가 원인을 알 수 없는 이유로 virtualbox 에서 포트포워딩에 실패하는 것 같음.
+(vagrant 문제아님, virtualbox 문제임.)
+
+`Vagrantfile` 에서, 아래내용 추가해서 해결함.
+
+```txt
+# 기본 ssh 2222 포트를 사용안하고 8022 포트로 변경
+config.vm.network "forwarded_port", id: "ssh", guest: 22, host: 8022
+config.ssh.host = "localhost"
+config.ssh.port = 8022
+```
