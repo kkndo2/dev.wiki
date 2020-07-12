@@ -226,3 +226,40 @@ config.vm.network "forwarded_port", id: "ssh", guest: 22, host: 8022
 config.ssh.host = "localhost"
 config.ssh.port = 8022
 ```
+
+## 도커와 충돌문제
+
+```txt
+$ vagrant up
+Bringing machine 'default' up with 'virtualbox' provider...
+==> default: Clearing any previously set forwarded ports...
+==> default: Clearing any previously set network interfaces...
+==> default: Preparing network interfaces based on configuration...
+    default: Adapter 1: nat
+==> default: You are trying to forward to privileged ports (ports <= 1024). Most
+==> default: operating systems restrict this to only privileged process (typically
+==> default: processes running as an administrative user). This is a warning in case
+==> default: the port forwarding doesn't work. If any problems occur, please try a
+==> default: port higher than 1024.
+==> default: Forwarding ports...
+    default: 80 (guest) => 8080 (host) (adapter 1)
+    default: 443 (guest) => 443 (host) (adapter 1)
+    default: 3306 (guest) => 3306 (host) (adapter 1)
+    default: 22 (guest) => 2222 (host) (adapter 1)
+==> default: Booting VM...
+There was an error while executing `VBoxManage`, a CLI used by Vagrant
+for controlling VirtualBox. The command and stderr is shown below.
+
+Command: ["startvm", "a8aed958-6620-4dbc-a8a0-0c874066201f", "--type", "headless"]
+
+Stderr: VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS (Last=0xc000000d/87) (VERR_NEM_VM_CREATE_FAILED)
+VBoxManage.exe: error: Details: code E_FAIL (0x80004005), component ConsoleWrap, interface IConsole
+
+```
+
+* 도커가 설치된 경우, Hyper-v 관련해서 충돌나는 것 같은데 확실하진 않음
+* 참고 <https://superuser.com/questions/1480214/virtualbox-6-doesnt-run-with-hyper-v-enabled-on-windows-10-1903/1489744#1489744>
+* 해결방법
+  * `VBoxManage setextradata global "VBoxInternal/NEM/UseRing0Runloop" 0` 을 실행해서,
+  * 버쳐박스가 하이퍼V를 사용하도록 설정했음.
+  * CLI에서, VBoxManage 명령을 인식못할경우 `C:\Program Files\Oracle\VirtualBox` 으로 이동해서 실행
